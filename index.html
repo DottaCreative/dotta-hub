@@ -10,7 +10,7 @@
 <style>
 :root{--bg:#000;--fg:#fff;--fg-85:rgba(255,255,255,.85);--fg-60:rgba(255,255,255,.6);--fg-40:rgba(255,255,255,.4);--line:rgba(255,255,255,.1);--surface:#0c0c0c;--radius-lg:24px;--radius-md:16px;--max:1152px;--ease:cubic-bezier(.22,1,.36,1);--ok:#8fe3b0;--bad:#ff9b8f;--warn:#ffd58f}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{background:var(--bg);color:var(--fg);font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
 h1,h2,h3{font-weight:400;letter-spacing:-.05em;line-height:.95}
 h1{font-size:clamp(44px,7vw,92px)}
@@ -1149,7 +1149,15 @@ function renderSheet(sh){
 }
 
 /* ---- render geral ---- */
-function render(){try{localStorage.setItem('dotta-view',JSON.stringify({v:CUR,cid:V.cid,tab:V.tab,fcid:V.fcid,fsh:V.fsh,ps:PSUB}))}catch(e){}
+let _rl=0;
+function render(){
+  const y=scrollY,m=document.querySelector('main');
+  if(m){m.style.minHeight=m.offsetHeight+'px'}
+  try{render0()}finally{
+    if(Math.abs(scrollY-y)>1)scrollTo({top:y,behavior:'instant'});
+    clearTimeout(_rl);_rl=setTimeout(()=>{if(m)m.style.minHeight=''},900)}
+}
+function render0(){try{localStorage.setItem('dotta-view',JSON.stringify({v:CUR,cid:V.cid,tab:V.tab,fcid:V.fcid,fsh:V.fsh,ps:PSUB}))}catch(e){}
 
   if(CUR==='home'){renderFat();renderAgenda();renderPend()}
   else if(CUR==='cli')$('#clis').replaceChildren(...(()=>{const cl=[...S.clients].sort((a,b)=>(a.status==='ativo'?0:1)-(b.status==='ativo'?0:1)||a.nome.localeCompare(b.nome));return cl.length?cl.map(cardCli):[Object.assign(el('div','empty','Nenhum cliente ainda. Use “+ Cliente”.'),{style:'grid-column:1/-1'})]})());
