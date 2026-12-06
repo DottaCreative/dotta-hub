@@ -690,7 +690,8 @@ function watch(col){
     const out=[];(snap.docs||[]).forEach(d=>{const loc=S[col].find(x=>x.id===d.id);
       if((timers[d.id]||Date.now()-(EDT[d.id]||0)<5000)&&loc){out.push(loc);return}const nd={...(typeof d.data==='function'?d.data():d.data),id:d.id};
       out.push(loc&&JSON.stringify(loc)===JSON.stringify(nd)?loc:nd)});
-    S[col]=out;LS.set();render();setSync('sincronizado')
+    const same=out.length===S[col].length&&out.every((o,i)=>o===S[col][i]);
+    S[col]=out;if(!same){LS.set();render()}setSync('sincronizado')
   })}catch(e){setSync('somente neste navegador')}
 }
 
