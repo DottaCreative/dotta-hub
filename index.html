@@ -1394,7 +1394,7 @@ function rszStart(e,i){
 let PSUB='';
 function proShow(v){PSUB=v;renderPro();enter($(v?'#pro-list':'#pro-home'))}
 $('#pro-back').onclick=()=>proShow('');
-function renderPro(){
+function renderPro(){document.getElementById('v-pro').classList.toggle('popen',!!PSUB);
   if(CUR!=='pro')return;
   $('#pro-home').style.display=PSUB?'none':'';$('#pro-list').style.display=PSUB?'':'none';
   $('#v-pro').classList.toggle('wide',!!PSUB);
