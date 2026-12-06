@@ -125,7 +125,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(255,255,255,.03)}
 .acctb{background:rgba(14,14,16,.38)!important;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
 .acctb{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg-60);font:inherit;font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}.acctb:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
 .view{display:none}
-#v-home,#v-cli,#v-ct,#v-fin:not(.fopen){max-width:1170px;margin-inline:auto}.view.on{display:block}
+#v-home,#v-cli,#v-ct,#v-fin:not(.fopen),#v-pro:not(.popen){max-width:1170px;margin-inline:auto}.view.on{display:block}
 .ctc{border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:18px 20px;cursor:pointer;transition:background .3s}
 .ctc:hover{background:rgba(255,255,255,.07)}
 .ctc b{font-weight:400;font-size:17px;letter-spacing:-.02em}
@@ -1164,7 +1164,7 @@ function render(){
     if(Math.abs(scrollY-y)>1)scrollTo({top:y,behavior:'instant'});
     clearTimeout(_rl);_rl=setTimeout(()=>{if(m)m.style.minHeight=''},900)}
 }
-function render0(){try{document.getElementById('v-fin').classList.toggle('fopen',!!V.fcid)}catch(e){}
+function render0(){try{document.getElementById('v-fin').classList.toggle('fopen',!!V.fcid);document.getElementById('v-pro').classList.toggle('popen',!!PSUB)}catch(e){}
 try{localStorage.setItem('dotta-view',JSON.stringify({v:CUR,cid:V.cid,tab:V.tab,fcid:V.fcid,fsh:V.fsh,ps:PSUB}))}catch(e){}
 
   if(CUR==='home'){renderFat();renderAgenda();renderPend()}
