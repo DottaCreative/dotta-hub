@@ -1514,7 +1514,7 @@ function unlock(){return new Promise(res=>{
 (async()=>{
   await unlock();
   try{const sv=JSON.parse(localStorage.getItem('dotta-view')||'null');if(sv&&sv.v&&sv.v!=='home'&&document.getElementById('v-'+sv.v)){V.cid=sv.cid;V.tab=sv.tab||V.tab;V.fcid=sv.fcid;V.fsh=sv.fsh||V.fsh;go(sv.v);if(sv.v==='pro'&&sv.ps){PSUB=sv.ps;render()}}}catch(e){}
-  if(STANDALONE){S.clients=[];const ab=$('#acct');ab.style.display='';ab.onclick=()=>SB.out();DB=sbDb();setSync('conectando…');COLS.forEach(watch);render();return}
+  if(STANDALONE){{const l=LS.get();COLS.forEach(c=>S[c]=l[c]||[]);DLOAD=S.clients.length>0}const ab=$('#acct');ab.style.display='';ab.onclick=()=>SB.out();DB=sbDb();setSync('conectando…');COLS.forEach(watch);render();return}
   const l=LS.get();COLS.forEach(c=>S[c]=l[c]||[]);DLOAD=true;render();setSync('somente neste navegador');
   try{DB=await claude.use('db')}catch(e){DB=null}
   if(DB){COLS.forEach(watch)}
