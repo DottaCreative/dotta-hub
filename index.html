@@ -462,7 +462,7 @@ header .wrap{gap:10px 12px}
 
 <header>
   <div class="wrap">
-    <div class="logo"><img src="isotipo.png" alt="Dotta" style="height:36px;width:auto;display:block"></div>
+    <div class="logo"><img id="home-logo" src="isotipo.png" alt="Dotta" title="Visão geral" style="height:36px;width:auto;display:block;cursor:pointer"></div>
     <nav class="pill-nav glass" id="nav">
       <button data-v="home" class="on">Visão geral</button>
       <button data-v="cli">Clientes</button>
@@ -714,6 +714,7 @@ function navInd(){
   ind.style.left=b.offsetLeft+'px';ind.style.width=b.offsetWidth+'px';ind.style.opacity=1}
 addEventListener('resize',navInd);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(navInd);
 
+$('#home-logo').onclick=()=>go('home');
 $('#nav').onclick=e=>{const v=e.target.dataset.v;if(v){if(v==='fin')V.fcid=null;go(v)}};
 $('#cd-back').onclick=()=>{if(V.tab){V.tab='';render();enter($('#cd-body'))}else go('cli')};
 $('#fin-back').onclick=()=>{V.fcid=null;render();enter($('#fin-list'))};
