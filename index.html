@@ -440,8 +440,12 @@ header .wrap{gap:10px 12px}
 .sr>:nth-child(11){grid-column:3;grid-row:3;justify-self:end}
 .sr>.pk{width:100%;min-width:0}
 .sr>.x{opacity:.55!important;font-size:16px}
-.kan{display:flex;flex-direction:column;overflow:visible;gap:12px;margin:0;padding:0}
-.kcol{flex:none;width:100%;min-width:0}
+.kan{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.kan::-webkit-scrollbar{display:none}
+.kcol{flex:none;width:calc(100vw - 44px);min-width:0;scroll-snap-align:center}
+#cd-tabs{display:flex;width:100%;max-width:none;padding:5px}
+.head>div:has(>#cd-tabs){width:100%;flex:1 1 100%}
+#cd-tabs button{flex:1;padding:11px 8px;font-size:14px;letter-spacing:0}
 .pro-bar{flex-wrap:wrap;gap:10px}.pro-bar input{flex:1 1 100%;order:3}
 .lt-scroll{overflow:visible!important}
 .lr.hd{display:none}
