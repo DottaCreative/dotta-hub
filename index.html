@@ -119,6 +119,8 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(255,255,255,.03)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:24px;align-items:center}
 .sync{font-size:12px;color:var(--fg-40)}
+.hsp{flex:1}header .logo{flex:1}
+.foot{display:flex;justify-content:center;align-items:center;gap:12px;padding:0 16px 36px}
 .acctb{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg-60);font:inherit;font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}.acctb:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
 .view{display:none}.view.on{display:block}
 .ctc{border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:18px 20px;cursor:pointer;transition:background .3s}
@@ -414,7 +416,7 @@ textarea{resize:none}
 .wrap{padding:0 16px}
 header{padding:12px 0 10px;background:rgba(0,0,0,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
 header .wrap{gap:10px 12px}
-.logo{order:1;flex:1}.sync{order:2}.acctb{order:2}
+.logo{order:1;flex:1}.hsp{display:none}
 .pill-nav{order:3;width:100%;flex:none;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;position:relative;padding:5px 6px;-webkit-overflow-scrolling:touch}
 .pill-nav::-webkit-scrollbar{display:none}
 .pill-nav button{flex:none;white-space:nowrap;padding:8px 14px}
@@ -459,7 +461,7 @@ header .wrap{gap:10px 12px}
       <button data-v="ct">Contatos</button>
       <button data-v="pro">Prospecção</button>
     </nav>
-    <span class="sync" id="sync">carregando…</span><button class="acctb" id="acct" type="button" title="Sair" aria-label="Sair" style="display:none">Sair</button>
+    <span class="hsp"></span>
   </div>
 </header>
 
@@ -542,6 +544,7 @@ header .wrap{gap:10px 12px}
   </section>
 
 </div></main>
+<footer class="foot"><span class="sync" id="sync">carregando…</span><button class="acctb" id="acct" type="button" title="Sair" aria-label="Sair" style="display:none">Sair</button></footer>
 
 <!-- MODAIS -->
 <div class="modal" id="m-ls"><form class="sheet glass" id="f-ls" style="width:min(460px,100%)">
