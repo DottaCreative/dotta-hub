@@ -119,8 +119,6 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(255,255,255,.03)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:24px;align-items:center}
 .sync{font-size:12px;color:var(--fg-40)}
-.hsp{flex:1}header .logo{flex:1}
-.foot{display:flex;justify-content:center;align-items:center;gap:12px;padding:0 16px 36px}
 .acctb{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg-60);font:inherit;font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}.acctb:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
 .view{display:none}.view.on{display:block}
 .ctc{border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:18px 20px;cursor:pointer;transition:background .3s}
@@ -416,7 +414,7 @@ textarea{resize:none}
 .wrap{padding:0 16px}
 header{padding:12px 0 10px;background:rgba(0,0,0,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
 header .wrap{gap:10px 12px}
-.logo{order:1;flex:1}.hsp{display:none}
+.logo{order:1;flex:1}.sync{order:2}.acctb{order:2}
 .pill-nav{order:3;width:100%;flex:none;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;position:relative;padding:5px 6px;-webkit-overflow-scrolling:touch}
 .pill-nav::-webkit-scrollbar{display:none}
 .pill-nav button{flex:none;white-space:nowrap;padding:8px 14px}
@@ -461,7 +459,7 @@ header .wrap{gap:10px 12px}
       <button data-v="ct">Contatos</button>
       <button data-v="pro">Prospecção</button>
     </nav>
-    <span class="hsp"></span>
+    <span class="sync" id="sync">carregando…</span><button class="acctb" id="acct" type="button" title="Sair" aria-label="Sair" style="display:none">Sair</button>
   </div>
 </header>
 
@@ -544,7 +542,6 @@ header .wrap{gap:10px 12px}
   </section>
 
 </div></main>
-<footer class="foot"><span class="sync" id="sync">carregando…</span><button class="acctb" id="acct" type="button" title="Sair" aria-label="Sair" style="display:none">Sair</button></footer>
 
 <!-- MODAIS -->
 <div class="modal" id="m-ls"><form class="sheet glass" id="f-ls" style="width:min(460px,100%)">
@@ -665,7 +662,8 @@ const V={cid:null,tab:'proj',cm:mk(today()),fat:'total',pid:null,fcid:null,fsh:'
 const LS={get(){try{return JSON.parse(localStorage.getItem('dotta-hub')||'{}')}catch(e){return{}}},set(){clearTimeout(LS._t);LS._t=setTimeout(LS.flush,250)},flush(){clearTimeout(LS._t);try{localStorage.setItem('dotta-hub',JSON.stringify(S))}catch(e){}}};
 addEventListener('pagehide',()=>LS.flush());document.addEventListener('visibilitychange',()=>{if(document.hidden)LS.flush()});
 const timers={};
-function setSync(t){$('#sync').textContent=t}
+let SYNCED=false,DLOAD=false;
+function setSync(t){if(t==='sincronizado')SYNCED=true;$('#sync').textContent=t}
 async function dbSet(col,obj){if(DB){try{await DB.collection(col).doc(obj.id).set(obj)}catch(e){setSync('erro ao salvar na nuvem')}}}
 async function save(col,obj){
   EDT[obj.id]=Date.now();
@@ -851,7 +849,7 @@ function cardCli(c){
   d.onclick=()=>{V.cid=c.id;V.tab='';V.cm=mk(today());go('cd')};return d;
 }
 function renderDetail(){
-  const c=S.clients.find(x=>x.id===V.cid);if(!c){if(CUR==='cd')go('cli');return}
+  const c=S.clients.find(x=>x.id===V.cid);if(!c){if(CUR==='cd'&&(SYNCED||DLOAD))go('cli');return}
   $('#cd-st').textContent=c.status;$('#cd-name').textContent=c.nome;$('#cd-ct').textContent=c.contato||'';
   $$('#cd-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===V.tab));
   $('#cd-tabs').style.display=V.tab?'':'none';$('#cd-back').textContent=V.tab?'← '+c.nome:'← Clientes';
@@ -939,7 +937,7 @@ function fdelUI(){const n=FSEL.size,b=$('#fin-del');$('#fin-cancel').style.displ
 let SHSCR=null;
 function renderFinView(){
   if(CUR!=='fin')return;
-  if(V.fcid&&!S.clients.some(c=>c.id===V.fcid))V.fcid=null;
+  if((SYNCED||DLOAD)&&V.fcid&&!S.clients.some(c=>c.id===V.fcid))V.fcid=null;
   $('#fin-list').style.display=V.fcid?'none':'';$('#fin-cli').style.display=V.fcid?'':'none';
   if(!V.fcid){SHSCR=null;
     const cl=[...S.clients].sort((a,b)=>(a.status==='ativo'?0:1)-(b.status==='ativo'?0:1)||a.nome.localeCompare(b.nome));
@@ -1140,7 +1138,8 @@ function renderSheet(sh){
 }
 
 /* ---- render geral ---- */
-function render(){
+function render(){try{localStorage.setItem('dotta-view',JSON.stringify({v:CUR,cid:V.cid,tab:V.tab,fcid:V.fcid,fsh:V.fsh,ps:PSUB}))}catch(e){}
+
   if(CUR==='home'){renderFat();renderAgenda();renderPend()}
   else if(CUR==='cli')$('#clis').replaceChildren(...(()=>{const cl=[...S.clients].sort((a,b)=>(a.status==='ativo'?0:1)-(b.status==='ativo'?0:1)||a.nome.localeCompare(b.nome));return cl.length?cl.map(cardCli):[Object.assign(el('div','empty','Nenhum cliente ainda. Use “+ Cliente”.'),{style:'grid-column:1/-1'})]})());
   else if(CUR==='cd')renderDetail();
@@ -1494,8 +1493,9 @@ function unlock(){return new Promise(res=>{
 })}
 (async()=>{
   await unlock();
+  try{const sv=JSON.parse(localStorage.getItem('dotta-view')||'null');if(sv&&sv.v&&sv.v!=='home'&&document.getElementById('v-'+sv.v)){V.cid=sv.cid;V.tab=sv.tab||V.tab;V.fcid=sv.fcid;V.fsh=sv.fsh||V.fsh;go(sv.v);if(sv.v==='pro'&&sv.ps){PSUB=sv.ps;render()}}}catch(e){}
   if(STANDALONE){S.clients=[];const ab=$('#acct');ab.style.display='';ab.onclick=()=>SB.out();DB=sbDb();setSync('conectando…');COLS.forEach(watch);render();return}
-  const l=LS.get();COLS.forEach(c=>S[c]=l[c]||[]);render();setSync('somente neste navegador');
+  const l=LS.get();COLS.forEach(c=>S[c]=l[c]||[]);DLOAD=true;render();setSync('somente neste navegador');
   try{DB=await claude.use('db')}catch(e){DB=null}
   if(DB){COLS.forEach(watch)}
 })();
