@@ -61,7 +61,8 @@ p{font-weight:300;letter-spacing:-.01em;line-height:1.45;color:var(--fg-60)}
 <div class="lock" id="lock"><form id="lk-f" autocomplete="off"><img src="isotipo.png" alt="Dotta"><div class="lk-t">Dotta Creative Hub</div><div class="lk-s">Acesso interno · digite a senha</div><div class="lk-in lk-e" style="display:none"><input id="lk-e" type="email" placeholder="E-mail" autocomplete="username" style="letter-spacing:0;padding-right:22px"></div><div class="lk-in"><input id="lk-p" type="password" placeholder="Senha" autocomplete="current-password" autofocus><button aria-label="Entrar">→</button></div><div class="lk-m" id="lk-m">Senha incorreta</div></form></div>
 <style>
 header{position:sticky;top:0;z-index:20;padding:18px 0;background:linear-gradient(#000 40%,transparent)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.hr{display:flex;align-items:center;justify-content:flex-end;gap:12px}
 main{padding:56px 0 120px}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
 .grid{display:grid;gap:16px}
@@ -419,7 +420,8 @@ textarea{resize:none}
 .glass{border:1px solid rgba(255,255,255,.16)}
 .wrap{padding:0 16px}
 header{padding:12px 0 10px;background:rgba(0,0,0,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
-header .wrap{gap:10px 12px}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px 12px}
+.hr{display:none}
 .logo{order:1;flex:1}
 .foot{display:flex;justify-content:center;align-items:center;gap:12px;padding:0 16px 32px}
 .pill-nav{order:3;width:100%;flex:none;display:flex;overflow:hidden;position:relative;padding:4px;gap:0}
@@ -472,7 +474,7 @@ header .wrap{gap:10px 12px}
       <button data-v="ct">Contatos</button>
       <button data-v="pro">Prospecção</button>
     </nav>
-    <span class="sync" id="sync">carregando…</span><button class="acctb" id="acct" type="button" title="Sair" aria-label="Sair" style="display:none">Sair</button>
+    <div class="hr" id="hr"><span class="sync" id="sync">carregando…</span><button class="acctb" id="acct" type="button" title="Sair" aria-label="Sair" style="display:none">Sair</button></div>
   </div>
 </header>
 
@@ -1525,7 +1527,7 @@ function unlock(){return new Promise(res=>{
 })();
 
 
-(()=>{const mq=matchMedia('(max-width:700px)'),sy=document.getElementById('sync'),ac=document.getElementById('acct'),ft=document.getElementById('foot'),hw=document.querySelector('header .wrap');
+(()=>{const mq=matchMedia('(max-width:700px)'),sy=document.getElementById('sync'),ac=document.getElementById('acct'),ft=document.getElementById('foot'),hw=document.getElementById('hr');
 const mv=()=>{const t=mq.matches?ft:hw;t.append(sy,ac)};mv();mq.addEventListener('change',mv)})();
 setTimeout(()=>{navInd();enter($('#v-home'))},60);
 </script>
