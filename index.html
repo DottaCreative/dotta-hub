@@ -792,7 +792,7 @@ function renderFat(){
 const PKEEP=new Set();
 function renderPend(){
   const rows=[];
-  S.projects.filter(p=>p.status==='ip'||(p.status!=='dn'&&(p.entregas||[]).some(e=>PKEEP.has(e.id)))).forEach(p=>(p.entregas||[]).filter(e=>!e.done||PKEEP.has(e.id)).forEach(e=>rows.push({p,e})));
+  S.projects.filter(p=>p.status==='ip'||p.status==='aj'||(p.status!=='dn'&&(p.entregas||[]).some(e=>PKEEP.has(e.id)))).forEach(p=>(p.entregas||[]).filter(e=>!e.done||PKEEP.has(e.id)).forEach(e=>rows.push({p,e})));
   rows.sort((a,b)=>(a.p.prazo||'9999').localeCompare(b.p.prazo||'9999'));
   {const n=rows.filter(x=>!x.e.done).length;$('#pend-n').textContent=n?n+' em aberto':''}
   const box=$('#pend');
